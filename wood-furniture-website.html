@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЭКОДЕРЕВО - Мебель из натурального дерева</title>
+    <meta name="description" content="Изготовление экологичной мебели из натурального дерева на заказ">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#5F4B32",
+                        secondary: "#8B7764",
+                        accent: "#D9C7B8"
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-sans bg-gray-50 text-primary">
+    <header class="bg-white shadow-sm sticky top-0 z-10">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold">ЭКОДЕРЕВО</a>
+            <nav id="main-nav"></nav>
+            <button id="mobile-menu-button" class="md:hidden">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="bg-accent py-16">
+            <div class="container mx-auto px-4 flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-8 md:mb-0">
+                    <h1 class="text-4xl md:text-5xl font-bold mb-4">Мебель из натурального дерева</h1>
+                    <p class="text-lg mb-6">Ручная работа с любовью к природе и вашему дому</p>
+                    <button class="bg-primary text-white px-6 py-3 rounded hover:bg-primary/90 transition">Выбрать модель</button>
+                </div>
+                <div class="md:w-1/2">
+                    <img src="https://picsum.photos/600/400?random=1" alt="Гостиная с деревянной мебелью" class="rounded-lg shadow-lg">
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories Section -->
+        <section class="py-16">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold mb-12 text-center">Наши коллекции</h2>
+                <div id="categories-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+            </div>
+        </section>
+
+        <!-- Advantages Section -->
+        <section class="py-16 bg-secondary text-white">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold mb-12 text-center">Почему выбирают нас</h2>
+                <div id="advantages-list" class="grid grid-cols-1 md:grid-cols-3 gap-8"></div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section class="py-16">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold mb-12 text-center">Наши работы</h2>
+                <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </div>
+        </section>
+
+        <!-- Contact Form -->
+        <section class="py-16 bg-gray-100">
+            <div class="container mx-auto px-4 max-w-3xl">
+                <h2 class="text-3xl font-bold mb-8 text-center">Оставьте заявку</h2>
+                <form id="contact-form" class="grid grid-cols-1 gap-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="name" class="block mb-2">Ваше имя</label>
+                            <input type="text" id="name" class="w-full px-4 py-2 rounded border border-gray-300 focus:border-primary">
+                        </div>
+                        <div>
+                            <label for="phone" class="block mb-2">Телефон</label>
+                            <input type="tel" id="phone" class="w-full px-4 py-2 rounded border border-gray-300 focus:border-primary">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="message" class="block mb-2">Ваш запрос</label>
+                        <textarea id="message" rows="4" class="w-full px-4 py-2 rounded border border-gray-300 focus:border-primary"></textarea>
+                    </div>
+                    <button type="submit" class="bg-primary text-white px-6 py-3 rounded hover:bg-primary/90 transition">Отправить</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-primary text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">ЭКОДЕРЕВО</h3>
+                    <p>Мебель из натурального дерева ручной работы с 2010 года</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Меню</h4>
+                    <ul id="footer-menu"></ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Контакты</h4>
+                    <ul id="footer-contacts"></ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Соцсети</h4>
+                    <div id="social-links" class="flex gap-4"></div>
+                </div>
+            </div>
+            <div class="border-t border-white/20 mt-8 pt-8 text-center">
+                <p>© 2023 ЭКОДЕРЕВО. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Data Layer
+        const navigationItems = [
+            { "label": "Главная", "href": "#", "active": true },
+            { "label": "Коллекции", "href": "#collections" },
+            { "label": "Материалы", "href": "#materials" },
+            { "label": "О нас", "href": "#about" },
+            { "label": "Контакты", "href": "#contact" }
+        ];
+
+        const categories = [
+            { 
+                "title": "Гостиные", 
+                "description": "Уютные комплекты из массива дерева", 
+                "img": "https://picsum.photos/600/400?random=2",
+                "href": "#living-room"
+            },
+            { 
+                "title": "Спальни", 
+                "description": "Натуральные спальные гарнитуры", 
+                "img": "https://picsum.photos/600/400?random=3",
+                "href": "#bedroom"
+            },
+            { 
+                "title": "Кухни", 
+                "description": "Функциональные и стильные кухонные гарнитуры", 
+                "img": "https://picsum.photos/600/400?random=4",
+                "href": "#kitchen"
+            }
+        ];
+
+        const advantages = [
+            {
+                "icon": "fab fa-envira",
+                "title": "Экологично",
+                "description": "Используем только безопасные материалы и покрытия"
+            },
+            {
+                "icon": "fas fa-leaf",
+                "description": "Дерево заготавливаем с соблюдением всех экологических норм",
+                "title": "Натурально"
+            },
+            {
+                "icon": "fas fa-certificate",
+                "title": "Гарантия",
+                "description": "Даем гарантию 5 лет на всю нашу продукцию"
+            }
+        ];
+
+        const galleryItems = [
+            { "img": "https://picsum.photos/400/600?random=5", "alt": "Гостиная из дуба" },
+            { "img": "https://picsum.photos/600/400?random=6", "alt": "Спальня из ясеня" },
+            { "img": "https://picsum.photos/600/600?random=7", "alt": "Кухня из бука" },
+            { "img": "https://picsum.photos/600/400?random=8", "alt": "Прихожая из сосны" },
+            { "img": "https://picsum.photos/400/600?random=9", "alt": "Детская из березы" },
+            { "img": "https://picsum.photos/600/600?random=10", "alt": "Кабинет из ореха" }
+        ];
+
+        const footerMenuItems = [
+            { "label": "О компании", "href": "#about" },
+            { "label": "Производство", "href": "#production" },
+            { "label": "Доставка и оплата", "href": "#delivery" },
+            { "label": "Отзывы", "href": "#reviews" }
+        ];
+
+        const footerContacts = [
+            { "icon": "fas fa-map-marker-alt", "text": "г. Москва, ул. Деревообрабатывающая, 15" },
+            { "icon": "fas fa-phone", "text": "+7 (495) 123-45-67" },
+            { "icon": "fas fa-envelope", "text": "info@ecoderevo.ru" }
+        ];
+
+        const socialLinks = [
+            { "icon": "fab fa-vk", "href": "#", "title": "ВКонтакте" },
+            { "icon": "fab fa-telegram", "href": "#", "title": "Telegram" },
+            { "icon": "fab fa-instagram", "href": "#", "title": "Instagram" }
+        ];
+
+        // Render Functions
+        function renderNavigation(items) {
+            return `
+                <ul class="hidden md:flex gap-8">
+                    ${items.map(item => `
+                        <li>
+                            <a href="${item.href}" class="${item.active ? 'font-bold' : 'hover:text-accent'} transition">
+                                ${item.label}
+                            </a>
+                        </li>
+                    `).join('')}
+                </ul>
+            `;
+        }
+
+        function renderCategories(items) {
+            return items.map(item => `
+                <article class="rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition">
+                    <img src="${item.img}" alt="${item.title}" class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">${item.title}</h3>
+                        <p class="text-gray-600 mb-4">${item.description}</p>
+                        <a href="${item.href}" class="text-primary font-semibold hover:text-secondary transition">
+                            Смотреть коллекцию →
+                        </a>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function renderAdvantages(items) {
+            return items.map(item => `
+                <div class="text-center">
+                    <i class="${item.icon} text-4xl mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">${item.title}</h3>
+                    <p>${item.description}</p>
+                </div>
+            `).join('');
+        }
+
+        function renderGallery(items) {
+            return items.map(item => `
+                <div class="overflow-hidden rounded-lg">
+                    <img src="${item.img}" alt="${item.alt}" class="w-full h-full object-cover hover:scale-105 transition duration-500 cursor-pointer">
+                </div>
+            `).join('');
+        }
+
+        function renderFooterMenu(items) {
+            return items.map(item => `
+                <li class="mb-2">
+                    <a href="${item.href}" class="hover:text-accent transition">${item.label}</a>
+                </li>
+            `).join('');
+        }
+
+        function renderFooterContacts(items) {
+            return items.map(item => `
+                <li class="flex items-start gap-2 mb-3">
+                    <i class="${item.icon} mt-1"></i>
+                    <span>${item.text}</span>
+                </li>
+            `).join('');
+        }
+
+        function renderSocialLinks(items) {
+            return items.map(item => `
+                <a href="${item.href}" title="${item.title}" class="text-white hover:text-accent text-xl transition">
+                    <i class="${item.icon}"></i>
+                </a>
+            `).join('');
+        }
+
+        // DOM Injection
+        document.getElementById('main-nav').innerHTML = renderNavigation(navigationItems);
+        document.getElementById('categories-grid').innerHTML = renderCategories(categories);
+        document.getElementById('advantages-list').innerHTML = renderAdvantages(advantages);
+        document.getElementById('gallery-grid').innerHTML = renderGallery(galleryItems);
+        document.getElementById('footer-menu').innerHTML = renderFooterMenu(footerMenuItems);
+        document.getElementById('footer-contacts').innerHTML = renderFooterContacts(footerContacts);
+        document.getElementById('social-links').innerHTML = renderSocialLinks(socialLinks);
+
+        // Mobile Menu Toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const nav = document.querySelector('#main-nav ul');
+            nav.classList.toggle('hidden');
+            nav.classList.toggle('flex');
+            nav.classList.toggle('flex-col');
+            nav.classList.toggle('absolute');
+            nav.classList.toggle('top-16');
+            nav.classList.toggle('left-0');
+            nav.classList.toggle('right-0');
+            nav.classList.toggle('bg-white');
+            nav.classList.toggle('p-4');
+            nav.classList.toggle('gap-4');
+            nav.classList.toggle('shadow-md');
+        });
+
+        // Form Submission
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Спасибо за вашу заявку! Мы свяжемся с вами в ближайшее время.');
+            this.reset();
+        });
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
